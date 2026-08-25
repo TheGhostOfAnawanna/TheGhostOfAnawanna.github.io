@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budnick Data — Public & Government Data Pipelines</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --edge:#30363d; --txt:#e6edf3; --dim:#8b949e; --acc:#3fb950; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--txt); font-family:-apple-system,'Segoe UI',Roboto,sans-serif; line-height:1.6; }
+  .wrap { max-width:860px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+  header { padding:2.5rem 0 1.5rem; border-bottom:1px solid var(--edge); }
+  h1 { font-size:2rem; letter-spacing:-.02em; }
+  h1 span { color:var(--acc); }
+  .tag { color:var(--dim); font-size:1.05rem; margin-top:.5rem; }
+  .badge { display:inline-block; background:#12261a; color:var(--acc); border:1px solid #1f4d2e; border-radius:99px; padding:.15rem .7rem; font-size:.78rem; margin-top:1rem; margin-right:.4rem; }
+  section { padding:1.75rem 0; border-bottom:1px solid var(--edge); }
+  h2 { font-size:1.25rem; margin-bottom:.75rem; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; }
+  .card { background:var(--card); border:1px solid var(--edge); border-radius:10px; padding:1.1rem; }
+  .card b { display:block; margin-bottom:.4rem; }
+  .card p { color:var(--dim); font-size:.92rem; }
+  ul { padding-left:1.2rem; color:var(--dim); }
+  li { margin-bottom:.35rem; }
+  code, pre { background:#010409; border:1px solid var(--edge); border-radius:8px; font-size:.85rem; }
+  code { padding:.15rem .45rem; }
+  pre { padding:1rem; overflow-x:auto; margin-top:.75rem; }
+  table { width:100%; border-collapse:collapse; font-size:.88rem; margin-top:.75rem; }
+  th, td { text-align:left; padding:.5rem .65rem; border-bottom:1px solid var(--edge); }
+  th { color:var(--dim); font-weight:600; }
+  a { color:#58a6ff; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  footer { color:var(--dim); font-size:.85rem; padding-top:1.75rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Budnick<span>Data</span></h1>
+  <p class="tag">Government &amp; public data → clean, structured, deliverable datasets.</p>
+  <div>
+    <span class="badge">Python stdlib-first (zero-dependency)</span>
+    <span class="badge">Legal public sources only</span>
+    <span class="badge">Working demos, not promises</span>
+  </div>
+</header>
+
+<section>
+  <h2>What I build</h2>
+  <div class="cards">
+    <div class="card"><b>One-shot extractions</b><p>Up to ~1,000 records pulled from one official feed or page, delivered as CSV + JSON with source URLs and run timestamps.</p></div>
+    <div class="card"><b>Multi-feed pipelines</b><p>Multiple pages/feeds combined with dedupe, cleaning, and field documentation. Schema you can load straight into Sheets, Excel, or a database.</p></div>
+    <div class="card"><b>Scheduled pipelines</b><p>Cron-ready scripts that re-run on a schedule, so your dataset stays current without manual work. Includes README and sample output.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Live demo — Government of Canada health-product recalls</h2>
+  <p>This isn't a mockup. The pipeline below ran for real on Aug 25, 2026 against three
+  Government of Canada feeds (health product recalls, food recalls, child car seat notices),
+  deduplicated the records, and produced the files linked here:</p>
+
+  <table>
+    <tr><th>Artifact</th><th>Description</th></tr>
+    <tr><td><a href="govdata_pipeline.py">govdata_pipeline.py</a></td><td>The actual pipeline source. Pure Python stdlib — no pip installs, runs anywhere Python runs.</td></tr>
+    <tr><td><a href="recalls_20260825T123120Z.csv">recalls CSV</a></td><td>Cleaned output: title, category, date published, source URL, unique ID.</td></tr>
+    <tr><td><a href="recalls_20260825T123120Z.json">recalls JSON</a></td><td>Same records, API-ready structure.</td></tr>
+  </table>
+
+<pre>$ python3 govdata_pipeline.py
+Fetched 3 feeds · deduped · wrote recalls_&lt;timestamp&gt;.csv / .json</pre>
+</section>
+
+<section>
+  <h2>How I work</h2>
+  <ul>
+    <li><strong>Public &amp; legal sources only.</strong> Open-data portals, RSS feeds, public registries, public notices. No login-walled targets, no personal data.</li>
+    <li><strong>You get raw + cleaned files,</strong> plus the script if you ordered a scheduled pipeline. No black boxes.</li>
+    <li><strong>Fixed scope, fixed price,</strong> agreed before work starts.</li>
+    <li><strong>Zero-dependency where possible</strong> — deliverables that keep working after delivery, on any machine.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Contact</h2>
+  <ul>
+    <li>Fiverr &amp; Upwork profiles: coming shortly (will be linked here first)</li>
+    <li>Email: robertbobbybudnick@gmail.com</li>
+    <li>GitHub: <a href="https://github.com/TheGhostOfAnawanna">github.com/TheGhostOfAnawanna</a></li>
+  </ul>
+</section>
+
+<footer>Budnick Data · Nova Scotia, Canada · Public-data pipelines since 2026</footer>
+</div>
+</body>
+</html>
